@@ -1,0 +1,15 @@
+services:
+  neo4j:
+    image: neo4j:5
+    restart: always
+    container_name: neo4j-5
+    ports:
+      - "17474:7474"
+      - "17687:7687"
+    environment:
+      - NEO4J_AUTH=neo4j/testpass
+    volumes:
+    - ${DOCKER_VOLUME_SYSTEM_PATH}/docker-data/volumes/neo4j/data:/data
+    - ${DOCKER_VOLUME_SYSTEM_PATH}/docker-data/volumes/neo4j/logs:/logs
+    - ${DOCKER_VOLUME_SYSTEM_PATH}/docker-data/volumes/neo4j/conf:/conf
+    - ${DOCKER_VOLUME_SYSTEM_PATH}/docker-data/volumes/neo4j/plugins:/plugins

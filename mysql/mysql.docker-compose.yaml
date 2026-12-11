@@ -1,0 +1,12 @@
+services:
+  mysql:
+    image: mysql:8
+    restart: always
+    container_name: mysql.8
+    ports:
+      - "${MYSQL_PORT:-3306}:3306"
+    environment:
+      - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD}
+      - MYSQL_DATABASE=${MYSQL_DATABASE}
+    volumes:
+      - ${DOCKER_VOLUME_SYSTEM_PATH}/docker-data/volumes/mysql:/var/lib/mysql

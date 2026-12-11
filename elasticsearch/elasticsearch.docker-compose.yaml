@@ -1,0 +1,34 @@
+services:
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch-wolfi:9.5.1
+    container_name: elastic_1
+    mem_limit: 1g
+    restart: always
+    ports:
+      - "9200"
+      - "9300"
+    environment:
+      - node.name=elastic_1
+      - cluster.name=elastic_1
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - "ES_JAVA_OPTS=-Xms512m -Xmx512m"
+    # env_file:
+    #   - ./container-vars-elastic.env
+    volumes:
+      - ${DOCKER_VOLUME_SYSTEM_PATH}/docker-data/elasticsearch/data:/usr/share/elasticsearch/data
+
+    # networks:
+    #   - elastic
+  kibana:
+    image: docker.elastic.co/kibana/kibana-wolfi:9.5.1
+    ports:
+      - 15601:5601
+    environment:
+      - node.name=kibana_1
+      - cluster.name=elastic_1
+      - ELASTICSEARCH_HOSTS=http://elasticsearch:9200
+    depends_on:
+      - elasticsearch
+    volumes:
+      - ${DOCKER_VOLUME_SYSTEM_PATH}/docker-data/elasticsearch/data:/usr/share/elasticsearch/data

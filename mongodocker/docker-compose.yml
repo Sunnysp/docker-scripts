@@ -1,0 +1,11 @@
+services:
+  mongo:
+    image: mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: example
+    volumes:
+      - "${DOCKER_VOLUME_SYSTEM_PATH}/docker-data/volumes/mongo:/data"

@@ -1,0 +1,16 @@
+services:
+  rabbitmq:
+    image: rabbitmq:3-management
+    restart: always
+    container_name: rabbitmq
+    hostname: rabbitmq
+    ports:
+     - 15672:15672
+     - 15673:5672
+    environment:
+      RABBITMQ_DEFAULT_USER: testuser
+      RABBITMQ_DEFAULT_PASS: testpass
+    volumes:
+      - ${DOCKER_VOLUME_SYSTEM_PATH}/docker-data/volumes/rabbitmq/lib/rabbitmq:/var/lib/rabbitmq
+      - ${DOCKER_VOLUME_SYSTEM_PATH}/docker-data/volumes/rabbitmq/log/rabbitmq:/var/log/rabbitmq
+    
